@@ -20,8 +20,9 @@ function Login() {
 
     return(
         <div className="container">
-            <form className="form-container" onSubmit={submitForm}>
-                <h1>Welcome to e~shopping</h1>
+            <div className="form-container">
+                <form className= "form-container-elements" onSubmit={submitForm}>
+                <h1>Welcome to e-shopping</h1>
                 <div className="element-container">
                     <lable className="label-element">Email</lable>
                     <input className= "input-element" type="email"/>
@@ -42,6 +43,11 @@ function Login() {
                 className="submit-button"
                 >Submit</button>
             </form>
+            <div className="signup-container">
+                <h1 className="signup-name">Not an Account</h1>
+                <button className="signup-button">Sign Up</button>
+            </div>
+            </div>
         </div>
 
     )
