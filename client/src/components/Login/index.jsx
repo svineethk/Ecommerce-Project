@@ -1,7 +1,7 @@
 import { useState } from "react";
 import './index.css'
-
-
+import { Link } from "react-router-dom";
+import { FaRegEyeSlash, FaRegEye } from "react-icons/fa";
 
 
 function Login() {
@@ -19,33 +19,36 @@ function Login() {
     }
 
     return(
-        <div className="container">
-            <div className="form-container">
-                <form className= "form-container-elements" onSubmit={submitForm}>
+        <div className="login-container">
+            <div className="login-form-container">
+                <form className= "login-form-container-elements" onSubmit={submitForm}>
                 <h1>Welcome to e-shopping</h1>
-                <div className="element-container">
-                    <lable className="label-element">Email</lable>
-                    <input className= "input-element" type="email"/>
+                <div className="login-element-container">
+                    <label className="login-label-element">Email</label>
+                    <input className= "login-input-element" type="email"/>
                 </div>
-                <div className="element-container">
+                <div className="login-element-container">
                     <label
-                    className="label-element"
+                    className="login-label-element"
                     >Password</label>
-                    <input 
-                    className="input-element"
-                    type={isShowPassword ? 'text' : 'password'}/>
-                </div>
-                <div className="show-password-container">
-                    <input type="checkbox" onChange={showPasswordToggle}/>
-                    <p>Show Password</p>
+                   <div>
+                    <div className="login-element-password-container">
+                        <input 
+                        className="login-input-password-element"
+                        type={isShowPassword ? 'text' : 'password'}/>
+                        <span className= "login-toggle-element" onClick={() => setShowPassword(!isShowPassword)}>
+                            {isShowPassword ? <FaRegEyeSlash /> : <FaRegEye />}
+                        </span>
+                    </div>
+                   </div>
                 </div>
                 <button type="submit"
-                className="submit-button"
+                className="login-submit-button"
                 >Submit</button>
             </form>
-            <div className="signup-container">
-                <h1 className="signup-name">Not an Account</h1>
-                <button className="signup-button">Sign Up</button>
+            <div className="login-signup-container">
+                <h1 className="login-signup-name">Not an Account</h1>
+                <Link to="/register" className="login-signup-button">Sign Up</Link>
             </div>
             </div>
         </div>
